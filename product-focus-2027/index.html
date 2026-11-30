@@ -519,10 +519,7 @@ let shownMock = null;
 function selectSlide(index, { updateAddress = true, focus = true } = {}) {
   if (index < 0 || index >= slides.length || index === active) return;
   if (shownMock) closeMock();
-  if (active >= 0) {
-    const previousSlide = slides[active];
-    previousSlide.classList.remove('is-active');
-  }
+  document.querySelector('.slide.is-active')?.classList.remove('is-active');
   active = index;
   const slide = slides[index];
   slide.classList.add('is-active');
