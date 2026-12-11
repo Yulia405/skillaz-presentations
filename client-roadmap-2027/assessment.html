@@ -326,11 +326,11 @@
     });
     let mode='ready',current=0,timer,deadline=0,remaining=0,highlighted;
     const tour=[
-      ['Открываем список шаблонов оценочных листов',()=>{switchScreen('templates');highlight('[data-action="edit-template"]');},1400],
-      ['В шаблоне проверяем компетенцию и критерии',()=>{chooseTemplate(0);highlight('.criteria .panel');},2300],
+      ['Открываем список шаблонов оценочных листов',()=>{switchScreen('templates');highlight('[data-action="edit-template"][data-index="2"]');},1400],
+      ['В шаблоне проверяем компетенцию и критерии',()=>{chooseTemplate(2);highlight('.criteria .panel');},2300],
       ['Переходим к сессиям оценки',()=>{switchScreen('sessions');highlight('[data-action="launch"]');},1300],
-      ['Выбираем шаблон, сотрудника и срок оценки',()=>{openPopup('launch');highlight('#employee');},2400],
-      ['Оценщик выставляет баллы по каждому критерию',()=>{state.launched=true;startEvaluation(0);state.location='Магазин на Центральной';state.internship='2026-03-11';state.marks=[5,5,5];render(false);$('#ratings').scrollIntoView({block:'start'});highlight('[data-rating]:checked');},2400],
+      ['Выбираем шаблон, сотрудника и срок оценки',()=>{state.employeeIndex=3;openPopup('launch');highlight('#employee');},2400],
+      ['Оценщик выставляет баллы по каждому критерию',()=>{state.launched=true;startEvaluation(3);state.location='Магазин на Центральной';state.internship='2026-03-11';state.marks=[5,5,5];render(false);$('#ratings').scrollIntoView({block:'start'});highlight('[data-rating]:checked');},2400],
       ['Подтверждаем итог оценки',()=>{state.feedback='Сотрудник соблюдает порядок возврата и понятно объясняет характеристики товара.';state.development='Отработать короткое приветствие для разных рабочих ситуаций.';switchScreen('decision');state.outcome='pass';render(false);highlight('.radio-row');},1900],
       ['Сессия завершена. Открываем баллы и обратную связь',()=>{resultPage();highlight('.result-summary');},3100]
     ];
