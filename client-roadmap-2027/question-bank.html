@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банк вопросов · Skillaz</title>
+<style>
+@font-face{font-family:Inter;src:url(./assets/inter-roadmap-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(./assets/inter-roadmap-semibold.woff2) format('woff2');font-weight:600 900;font-display:swap}
+:root{color:#090b12;background:#f1f4f9;font-family:Inter,Arial,sans-serif;font-size:clamp(11px,1.22vw,14px);--stroke:#dce3eb;--muted:#768694;--light:#aabbca;--blue:#0070ff;--light-blue:#e9f4ff}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #0064dc;outline-offset:3px}
+.app{min-height:100dvh;display:grid;grid-template-columns:16.667% minmax(0,1fr)}
+.sidebar{display:flex;flex-direction:column;gap:14px;padding:17px 16px 12px}
+.brand{height:24px;width:120px;display:block;position:relative}
+.brand img{position:absolute;display:block}
+.brand img:first-child{top:0;left:0}
+.brand img:last-child{top:2px;left:38px}
+.side-search{display:flex;align-items:center;gap:8px;color:var(--muted);max-width:180px;padding:7px 0 11px;border-bottom:1px solid var(--stroke)}
+.nav-entry,.support{display:flex;gap:9px;align-items:center;padding:11px 6px;font-weight:600;line-height:1.35}
+.nav-entry>.icon:last-child{margin-left:auto}
+.support{margin-top:auto;border-top:1px solid var(--stroke);padding-top:17px}
+.icon{display:inline-flex;flex:none;width:16px;height:16px;justify-content:center;align-items:center;vertical-align:middle}
+.icon img{display:block;filter:invert(53%) sepia(10%) saturate(491%) hue-rotate(166deg) brightness(94%) contrast(89%)}
+.button.primary .icon img{filter:invert(1)}
+.button:not(.quiet):not(.primary) .icon img,.test-count .icon img{filter:invert(33%) sepia(95%) saturate(2721%) hue-rotate(198deg) brightness(101%) contrast(104%)}
+.nav-entry .icon:first-child,.support .icon{width:20px;height:20px}
+.workspace{padding:0 16px 16px 0;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px;color:#0c0b23}
+.portal{display:flex;align-items:center;gap:6px;border-radius:14px;background:white;padding:7px 11px;font-weight:600}
+.profile{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dfebf6;color:#3b536d;font-size:11px;font-weight:600;margin-left:10px}
+.panel{padding:24px;border-radius:20px;background:#fff;min-height:calc(100dvh - 80px);min-width:0}
+.heading{display:flex;align-items:center;gap:15px;justify-content:space-between;margin-bottom:24px}
+h1{font-size:clamp(20px,2.1vw,28px);line-height:1.28;letter-spacing:-.025em;font-weight:650}
+h1 small{font-size:.77em;color:var(--light);margin-left:7px}
+h2{font-size:16px;line-height:1.4;font-weight:650}
+.controls,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 11px;border:0;border-radius:12px;background:var(--light-blue);color:var(--blue);font-weight:600;white-space:nowrap}
+.button.primary{background:var(--blue);color:white}
+.button.quiet{background:transparent;color:var(--muted)}
+.button:hover{filter:brightness(.96)}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#5e6c77;margin-bottom:19px}
+.path span:last-child{color:#0a0c11;font-weight:600}
+.link{border:0;background:transparent;padding:0;color:var(--blue);text-align:left}
+.path .link{color:inherit}
+.link:hover{text-decoration:underline}
+.filters{gap:9px;margin-bottom:14px}
+.filters label,.filters select{min-height:38px;border:1px solid var(--stroke);border-radius:12px;background:white}
+.filters label{display:flex;align-items:center;gap:7px;padding:0 10px;width:min(25%,280px);min-width:112px}
+.filters input{border:0;min-width:0;width:100%;padding:0}
+.filters input::placeholder{color:#90a2b3}
+.filters select{padding:0 9px;max-width:100%}
+.sort{margin-left:auto;display:flex;gap:4px;align-items:center}
+table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.4}
+td,th{height:48px;text-align:left;border-bottom:1px solid var(--stroke);padding:7px 8px;overflow-wrap:anywhere}
+th{height:38px;font-weight:400;color:var(--muted)}
+th:first-child,td:first-child{padding-left:0;width:52%}
+th:nth-child(2){width:11%}
+th:nth-child(3){width:11%}
+th:nth-child(4){width:14%}
+th.actions-cell,th:last-child{width:8%}
+td:last-child{padding-right:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafc}
+.row-name,.row-actions,.test-count{display:flex;align-items:center;gap:7px}
+.row-name input,.select-all{margin:0;appearance:none;width:16px;height:16px;border:1px solid #c9d8e6;border-radius:4px;background:white;flex:none}
+.row-name input:checked,.select-all:checked{background:var(--blue);border-color:var(--blue)}
+.row-name input:checked::after,.select-all:checked::after{content:"✓";display:block;color:white;text-align:center;line-height:14px}
+.row-label{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:6px;text-align:left;overflow-wrap:anywhere}
+.row-label.topic{font-weight:600}
+.row-label:hover{color:var(--blue)}
+.row-label small{color:#91a5b8}
+.row-actions{justify-content:flex-end}
+.icon-button{background:transparent;border:0;padding:4px;border-radius:6px;min-width:23px}
+.icon-button:hover{background:#edf4fc}
+.row-menu{position:relative}
+.row-menu div{position:absolute;z-index:1;right:0;background:white;box-shadow:0 4px 16px #0e233233;padding:8px;border-radius:8px;min-width:137px}
+.row-menu summary{list-style:none;padding:4px;cursor:pointer}
+.row-menu summary::-webkit-details-marker{display:none}
+.test-count{color:var(--blue)}
+.rotated{rotate:-90deg}
+.pager{display:flex;align-items:center;gap:17px;margin-top:22px;color:var(--muted)}
+.pager b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f1f4f9;color:#526373;font-weight:600}
+.empty{padding:24px;color:var(--muted);text-align:center}
+dialog{border:0;padding:0;border-radius:24px;width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 24px);top:clamp(10px,9vh,80px);margin:0 auto;background:white;color:#090b12}
+dialog::backdrop{background:#16222996}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px;border-bottom:1px solid var(--stroke)}
+.modal-body{padding:22px 24px;display:grid;gap:16px}
+.modal-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modal-tools>*{display:flex;align-items:center;gap:5px}
+.drop{min-height:170px;border:2px dashed #dce3eb;border-radius:16px;display:grid;place-items:center;padding:15px;text-align:center}
+.drop p{margin:8px 0 3px}
+.modal-body small{display:block;color:var(--muted);margin:4px 0 12px}
+.modal-label{display:grid;gap:7px}
+.modal-label input,.modal-label select{min-height:39px;border:1px solid var(--stroke);border-radius:10px;padding:6px 9px;background:white}
+.success{text-align:center;justify-items:center;gap:12px}
+.success strong{font-size:15px}
+.success-icon{display:grid;place-items:center;width:72px;height:72px}
+.success-icon img{grid-area:1/1;display:block}
+.file-preview{padding:12px;border-radius:10px;background:#f1f4f9}
+.test-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.test-list li{padding:11px 10px;background:#f1f4f9;border-radius:8px}
+.section-card{max-width:630px;border:1px solid var(--stroke);border-radius:14px;padding:18px;display:grid;gap:10px}
+.section-card h2{margin-bottom:4px}
+.section-card .button{justify-self:start}
+.section-status{color:var(--muted)}
+@media(max-width:850px){
+  .sidebar{padding:15px 12px 12px;gap:10px}
+  .brand{transform:scale(.84);transform-origin:left center}
+  .nav-entry,.support{gap:4px;padding-inline:0}
+  .panel{padding:16px}
+  .heading{gap:9px;margin-bottom:16px;flex-wrap:wrap}
+  .button{padding-inline:7px;min-height:34px}
+  .filters select{min-height:34px}
+  th,td{height:36px;padding:5px 4px}
+  .top{height:48px}
+}
+@media(max-width:650px){
+  .app{display:block}
+  .sidebar{display:none}
+  .workspace{padding:0 8px 8px}
+  .top{padding:0 5px}
+  .panel{padding:12px;min-height:calc(100dvh - 56px)}
+  .date-cell,.id-cell,.sort{display:none}
+  th:first-child,td:first-child{width:57%}
+  th:nth-child(3){width:16%}
+  th.linked-cell{width:17%}
+  th:last-child{width:auto}
+  .row-name{gap:4px}
+  .row-label{gap:3px}
+  .row-label small{display:none}
+  .filters{row-gap:6px}
+  .filters select{max-width:calc(50% - 6px)}
+  .row-actions{gap:0}
+  .avatar{margin-left:0;width:26px;height:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Разделы платформы">
+    <span class="brand" role="img" aria-label="Skillaz"><img src="./bank-assets/logo-mark.svg" alt=""><img src="./bank-assets/logo-text.svg" alt=""></span>
+    <div class="side-search"><span class="icon"><img src="./bank-assets/search.svg" alt=""></span>Поиск по меню</div>
+    <nav id="navigation"></nav>
+    <div class="support"><span class="icon"><img src="./bank-assets/support.svg" alt=""></span>Поддержка</div>
+  </aside>
+  <div class="workspace">
+    <header class="top">
+      <span class="portal">Портал <span class="icon"><img src="./bank-assets/chevron.svg" alt=""></span></span>
+      <span class="profile"><span class="icon"><img src="./bank-assets/bell.svg" alt=""></span><span class="avatar" aria-hidden="true">СО</span>Сергей Орлов <span class="icon"><img src="./bank-assets/chevron.svg" alt=""></span></span>
+    </header>
+    <main class="panel" id="screen" aria-label="Банк вопросов"></main>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+<script>
+/*MAP_SESSION*/
+const session=typeof MAP_SESSION==='number'?MAP_SESSION:0;
+const screen=document.querySelector('#screen');
+const dialog=document.querySelector('#dialog');
+const icon=(name,cls='')=>`<span class="icon ${cls}" aria-hidden="true"><img src="./bank-assets/${name}.svg" alt=""></span>`;
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const topic='Обязательное обучение';
+const test='Ежегодная проверка знаний';
+const fileName='Обязательное обучение.xlsx';
+const topicRows=[['2027','2000',0],['2026','539',8],['2025','464',12],[topic,'35',5],['Корпоративное обучение','123',24],['Обучение для внешних респондентов','96',10]];
+const questions=[
+ ['Как распознать фишинговое письмо?','201','Q-101',2],
+ ['Куда сообщить о подозрительном письме?','202','Q-102',1],
+ ['Что делать при потере рабочего устройства?','203','Q-103',1],
+ ['Как безопасно передать файл коллеге?','204','Q-104',2],
+ ['Как защитить рабочий аккаунт?','205','Q-105',1]
+];
+const imported=[
+ ['Как проверить адрес отправителя?','206','Q-106',0],
+ ['Можно ли открывать вложения из неизвестного источника?','207','Q-107',0]
+];
+const nav=[['portal','Портал'],['learn','Обучение'],['assess','Оценка'],['development','Развитие'],['manage','Управление обучением'],['settings','Настройки']];
+document.querySelector('#navigation').innerHTML=nav.map(([key,label])=>`<div class="nav-entry">${icon(key)}<span>${label}</span>${icon('chevron')}</div>`).join('');
+
+let section='';
+let selectedTest='';
+let importedFile=false;
+let attached=false;
+let query='';
+let activeFilter='';
+let typeFilter='';
+let testFilter='';
+let testsCount=2;
+let oldFirst=false;
+let status='ready';
+let frameIndex=0;
+let timer;
+let due;
+let remaining;
+let modalKind='';
+let modalReturn;
+
+const stages=[
+ ['Открываем банк вопросов и выбираем тему «Обязательное обучение».',1800,()=>openRoot()],
+ ['Смотрим вопросы темы и число тестов, где они используются.',2100,()=>openTopic(topic)],
+ ['Открываем загрузку, чтобы добавить вопросы из XLSX.',1650,()=>showModal('upload')],
+ ['Выбираем демонстрационный файл.',1500,()=>showModal('file')],
+ ['Импорт успешно выполнен. Два новых вопроса появились в теме.',1900,()=>importFile()],
+ ['Проверяем, в каких тестах используется вопрос.',1700,()=>{closeModal(false);showModal('tests');}],
+ ['Открываем связанный тест и выбираем тему из банка.',1800,()=>{openTest(test);showModal('attach');}],
+ ['Вопросы из темы добавлены в секцию теста для случайной выборки.',1800,()=>attachTopic()]
+];
+
+function report(){
+ parent.postMessage({type:'skillaz-map-tour',session,status,index:frameIndex+1,total:stages.length,caption:stages[frameIndex][0]},'*');
+}
+function stopTimer(){
+ if(timer){clearTimeout(timer);timer=undefined;remaining=Math.max(0,due-performance.now());}
+}
+function schedule(){
+ if(status!=='playing')return;
+ due=performance.now()+remaining;
+ timer=setTimeout(()=>{
+   timer=undefined;
+   if(frameIndex===stages.length-1){status='done';report();return;}
+   frameIndex+=1;
+   renderStage();
+ },remaining);
+}
+function renderStage(){
+ stages[frameIndex][2]();
+ remaining=stages[frameIndex][1];
+ report();
+ schedule();
+}
+function manual(){
+ if(status==='manual')return;
+ stopTimer();
+ status='manual';
+ report();
+}
+function closeModal(restore=true){
+ if(!dialog.open)return;
+ modalKind='';
+ dialog.close();
+ if(restore)modalReturn?.focus({preventScroll:true});
+}
+function openRoot(){
+ closeModal(false);
+ section='';
+ selectedTest='';
+ query='';
+ activeFilter='';
+ typeFilter='';
+ testFilter='';
+ oldFirst=false;
+ renderBank();
+}
+function openTopic(name){
+ closeModal(false);
+ section=name;
+ selectedTest='';
+ query='';
+ activeFilter='';
+ typeFilter='';
+ testFilter='';
+ oldFirst=false;
+ renderBank();
+}
+function openTest(name){
+ closeModal(false);
+ selectedTest=name;
+ renderTest();
+}
+function topicQuestionCount(){
+ return section===topic?questions.length+(importedFile?imported.length:0):0;
+}
+function makeButton(label,action,style='button',symbol=''){
+ return `<button type="button" class="${style}" data-action="${action}">${symbol?icon(symbol):''}${label}</button>`;
+}
+function row(item,isTopic){
+ const [name,id,field,count]=item;
+ const nameText=escapeHtml(name);
+ const attribute=escapeHtml(name);
+ const amount=isTopic?field:'—';
+ const check=`<input type="checkbox" aria-label="Выбрать ${attribute}">`;
+ const label=isTopic
+   ? `<button type="button" class="row-label topic" data-topic="${attribute}">${icon(section?'folder':'chevron',section?'':'rotated')}${nameText}</button>`
+   : `<span class="row-label">${nameText} <small>ID ${field}</small></span>`;
+ const linked=count?`<button class="link test-count" type="button" data-action="tests" data-test-count="${count}" aria-label="Тесты с вопросом: ${count}">${count}${icon('external')}</button>`:'—';
+ const eye=isTopic?`<button class="icon-button" type="button" data-topic="${attribute}" aria-label="Открыть тему ${attribute}">${icon('eye')}</button>`:'';
+ const date='31 мар 2025';
+ return `<tr><td><div class="row-name">${check}${label}</div></td><td class="id-cell">${id}</td><td>${amount||'—'}</td><td class="date-cell">${date}</td>${section?`<td class="linked-cell">${linked}</td>`:''}<td><div class="row-actions">${eye}<details class="row-menu"><summary aria-label="Другие действия">${icon('dots')}</summary><div>${makeButton(isTopic?'Импортировать':'Открыть тесты',isTopic?'import':'tests','link')}</div></details></div></td></tr>`;
+}
+function renderRows(){
+ const source=section?(section===topic?[...(importedFile?imported:[]),...questions]:[]):topicRows.map(item=>item[0]===topic?[...item.slice(0,2),questions.length+(importedFile?imported.length:0)]:item);
+ const items=source.filter(item=>item[0].toLocaleLowerCase('ru').includes(query.toLocaleLowerCase('ru')))
+   .filter(item=>!section||!testFilter||item[3]>0)
+   .filter(item=>!activeFilter||!section||(item[3]>0)===(activeFilter==='published'))
+   .filter(item=>!typeFilter||!section||(Number(item[1])%2===0)===(typeFilter==='multiple'));
+ if(oldFirst)items.reverse();
+ const table=screen.querySelector('tbody');
+ table.innerHTML=items.map(item=>row(item,!section)).join('')||`<tr><td class="empty" colspan="${section?6:5}">Ничего не нашлось</td></tr>`;
+}
+function renderBank(){
+ const path=section?`<p class="path">${makeButton('Банк вопросов','root','link')}<span>/</span><span>${escapeHtml(section)}</span></p>`:'';
+ const title=section?`${escapeHtml(section)} <small>ID ${topicRows.find(item=>item[0]===section)?.[1]??35}</small>`:'Банк вопросов';
+ const filters=`<div class="filters">
+   <label>${icon('search')}<input type="search" aria-label="Поиск вопросов и тем" placeholder="Поиск"></label>
+   <select id="typeFilter" aria-label="Тип вопроса"><option value="">Тип вопроса</option><option value="single">Один ответ</option><option value="multiple">Несколько ответов</option></select>
+   <select id="testFilter" aria-label="Тест с вопросом"><option value="">Тест с вопросом</option><option value="used">Используется в тесте</option></select>
+   <select id="activeFilter" aria-label="Статус вопроса"><option value="">Статус вопроса</option><option value="published">Опубликованные</option><option value="draft">Черновики</option></select>
+   <div class="sort">${icon('sort')}<select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала старые</option></select></div>
+ </div>`;
+ screen.innerHTML=`${path}<div class="heading"><h1>${title}</h1><div class="controls">${makeButton('Скачать','download','button quiet','download')}${makeButton('Импортировать','import','button','import')}${makeButton('Создать','create','button primary','plus')}</div></div>
+ ${filters}<table><thead><tr><th>${section?'Название темы/вопроса':'Название темы'}</th><th class="id-cell">${section?'ID системный':'ID темы'}</th><th>Вопросов</th><th class="date-cell">Дата создания</th>${section?'<th class="linked-cell">В тестах</th>':''}<th class="actions-cell"></th></tr></thead><tbody></tbody></table>
+ ${section?'<div class="pager" aria-label="Страница 1"><b>1</b></div>':''}`;
+ renderRows();
+}
+function renderTest(){
+ screen.innerHTML=`<p class="path">${makeButton('Банк вопросов','root','link')}<span>/</span><span>Редактор теста</span></p>
+  <div class="heading"><h1>${escapeHtml(selectedTest)}</h1></div>
+  <section class="section-card"><h2>${topic}</h2><p class="section-status">${attached?`${topicQuestionCount()} вопросов из банка`:'Секция теста'}</p>
+  ${attached?'<p>Случайная выборка: 3 вопроса из темы</p>':''}${makeButton('Добавить из банка вопросов','attach','button','plus')}</section>`;
+}
+function importFile(){
+ importedFile=true;
+ if(!section)openTopic(topic);
+ else renderBank();
+ showModal('success');
+}
+function attachTopic(){
+ attached=true;
+ closeModal(false);
+ renderTest();
+}
+function showModal(kind){
+ const isOpen=dialog.open;
+ if(!isOpen)modalReturn=document.activeElement;
+ modalKind=kind;
+ let title='Загрузить вопросы в тему';
+ let className='';
+ let content='';
+ switch(kind){
+  case 'upload':
+   content=`<div class="modal-tools">${makeButton('Назад','close','link','back')}${makeButton('Скачать шаблон','template','link','download')}</div><div class="drop"><div><img src="./bank-assets/document-import.svg" alt=""><p>Перетащите или выберите файл</p><small>Форматы: XLSX, XLS</small>${makeButton('Выбрать файл','choose')}</div></div>`;
+   break;
+  case 'file':
+   content=`<p>Добавьте или обновите вопросы</p><p class="file-preview">${fileName}</p>${makeButton('Загрузить','confirm-import','button primary')}`;
+   break;
+  case 'success':
+   className=' success';
+   content=`<div class="success-icon"><img src="./bank-assets/success-ring.svg" alt=""><img src="./bank-assets/success-check.svg" alt=""></div><div><strong>Импорт успешно выполнен</strong><small>Загружено вопросов 2 из 2</small></div>${makeButton('Перейти в лог событий','log')}`;
+   break;
+  case 'log':
+   title='Лог событий';
+   content='<p>В тему «Обязательное обучение» загружено 2 вопроса.</p>'+makeButton('Готово','close');
+   break;
+  case 'tests':
+   title='Тесты с вопросом';
+   content=`<ul class="test-list">${testsCount>1?`<li>${makeButton('Вводный тест по безопасности','test-intro','link','external')}</li>`:''}<li>${makeButton(test,'test','link','external')}</li></ul>`;
+   break;
+  case 'attach':
+   title='Добавить из банка вопросов';
+   content=`<label class="modal-label">Тема<select aria-label="Тема банка вопросов"><option>${topic}</option></select></label><p class="section-status">Вопросов в теме: ${topicQuestionCount()}</p>${makeButton('Добавить в секцию','confirm-attach','button primary')}`;
+   break;
+  case 'create':
+   title='Создать тему';
+   content='<label class="modal-label">Название<input id="new-topic" maxlength="70"></label>'+makeButton('Создать','save-topic','button primary');
+   break;
+ }
+ dialog.innerHTML=`<div class="modal-head"><h2 id="modal-heading">${title}</h2><button class="icon-button" type="button" data-action="close" aria-label="Закрыть">${icon('close')}</button></div><div class="modal-body${className}">${content}</div>`;
+ if(!isOpen)dialog.showModal();
+}
+function download(name){
+ const data=kindOfDownload(name);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));
+ a.download=name+'.csv';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function kindOfDownload(name){
+ return name==='Шаблон вопросов'?'Вопрос,Тип\n':('Вопрос,ID\n'+questions.map(item=>item[0]+','+item[2]).join('\n'));
+}
+const actions={
+ root:openRoot,import:()=>showModal('upload'),choose:()=>showModal('file'),close:()=>closeModal(),
+ 'confirm-import':importFile,tests:()=>showModal('tests'),test:()=>openTest(test),
+ 'test-intro':()=>openTest('Вводный тест по безопасности'),
+ attach:()=>showModal('attach'),'confirm-attach':attachTopic,
+ log:()=>showModal('log'),create:()=>showModal('create'),
+ 'save-topic':()=>{
+  const name=dialog.querySelector('#new-topic').value.trim();
+  if(name&&!topicRows.some(item=>item[0]===name)){topicRows.push([name,'·',0]);openRoot();}
+ },
+ download:()=>download('Банк вопросов'),template:()=>download('Шаблон вопросов')
+};
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ if(button.dataset.topic){manual();openTopic(button.dataset.topic);return;}
+ const action=actions[button.dataset.action];
+ if(action){manual();if(button.dataset.testCount)testsCount=Number(button.dataset.testCount);action();}
+});
+screen.addEventListener('input',event=>{
+ if(event.target.matches('input[type=search]')){manual();query=event.target.value;renderRows();}
+});
+screen.addEventListener('change',event=>{
+ const id=event.target.id;
+ if(id==='testFilter'){manual();testFilter=event.target.value;renderRows();}
+ if(id==='activeFilter'){manual();activeFilter=event.target.value;renderRows();}
+ if(id==='typeFilter'){manual();typeFilter=event.target.value;renderRows();}
+ if(id==='sort'){manual();oldFirst=event.target.value==='old';renderRows();}
+});
+dialog.addEventListener('cancel',event=>{event.preventDefault();manual();closeModal();});
+window.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||dialog.open)return;
+ parent.postMessage('skillaz-map-close','*');
+});
+window.addEventListener('message',event=>{
+ if(event.source!==parent||event.data?.type!=='skillaz-map-tour-control'||event.data.session!==session)return;
+ const command=event.data.command;
+ if(command==='start'&&status==='ready'){status='playing';renderStage();}
+ else if(command==='pause'&&status==='playing'){stopTimer();status='paused';report();}
+ else if(command==='play'&&status==='paused'){status='playing';report();schedule();}
+ else if(command==='manual')manual();
+});
+openRoot();
+if(parent===window){status='playing';renderStage();}
+else report();
+</script>
+</body>
+</html>

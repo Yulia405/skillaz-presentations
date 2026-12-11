@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценочные листы Skillaz</title>
+  <style>
+    @font-face{font-family:Inter;src:url(./assets/inter-roadmap-regular.woff2) format('woff2');font-weight:400 500;font-display:swap}
+    @font-face{font-family:Inter;src:url(./assets/inter-roadmap-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
+    :root{font:clamp(12px,.96vw,14px)/1.44 Inter,Arial,sans-serif;color:#13171d;--ink:#13171d;--surface:#eef2f8;--line:#dce4ef;--muted:#758699;--blue:#0070ff;--pad:clamp(14px,1.58vw,24px);--aside:clamp(145px,16.666vw,256px);--head:clamp(48px,4.166vw,64px)}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%;margin:0;overflow:hidden;background:var(--surface)}
+    button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    img{display:block;max-width:100%}p,h1,h2,h3,dl,dd{margin:0}.shell{height:100%;display:grid;grid-template-columns:var(--aside) minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr);position:relative}
+    .icon{display:inline-block;width:var(--size,16px);height:var(--size,16px);flex:none;background:currentColor;mask:var(--asset) center/contain no-repeat;-webkit-mask:var(--asset) center/contain no-repeat}
+    .brand{height:var(--head);display:flex;align-items:center;gap:4px;flex:none}.brand img:first-child{width:29px;height:auto}.brand img:last-child{width:78px;height:auto}
+    .sidebar{grid-row:1/-1;min-width:0;padding:0 12px;display:flex;flex-direction:column;overflow:auto}.nav-search{display:flex;align-items:center;gap:8px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:9px}.nav-search .icon:last-child{margin-left:auto}
+    .nav{display:grid;list-style:none;padding:0;margin:0}.nav li,.nav-footer{display:flex;align-items:center;gap:8px;min-height:clamp(32px,2.88vw,44px);padding:4px 6px}.nav li .icon,.nav-footer .icon{--size:18px;color:#627480}.nav li .icon:last-child:not(:first-child){--size:12px;margin-left:auto}.nav-footer{border-top:1px solid var(--line);margin-top:auto;margin-bottom:8px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding-right:16px;min-width:0;gap:10px}.topbar .brand{display:none}.portal{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:6px 12px}.portal .icon,.profile .icon{color:var(--muted);--size:12px}.account{display:flex;align-items:center;gap:18px}.account>.icon{color:var(--muted)}.profile{display:flex;align-items:center;gap:8px;white-space:nowrap}.avatar{width:26px;height:26px;flex:none;object-fit:cover;border-radius:50%;background:#eef2f8}.avatar.large{width:76px;height:76px;border-radius:16px}
+    .workspace{grid-column:2;min-height:0;overflow:auto;background:white;border-radius:16px;margin:0 16px 16px 0;padding:var(--pad)}
+    h1{font-size:clamp(20px,1.86vw,30px);letter-spacing:-.036em;font-weight:650;line-height:1.24}h2{font-size:1.22em;font-weight:650}h3{font-size:1.1em;font-weight:650}.sub{color:var(--muted)}
+    .headline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.headline h1{display:flex;align-items:center;gap:8px}.headline h1 .icon{color:#8ba3bb;--size:16px}
+    .button{border-radius:11px;padding:9px 13px;min-height:36px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}.button.primary{color:#fff;background:var(--blue)}.button.soft{color:var(--blue);background:#eaf4ff}.button.outline{border:1px solid var(--line);background:#fff;font-weight:400}.button.neutral{background:var(--surface);color:var(--muted)}.button:hover:not(:disabled){filter:brightness(.96)}.button .icon{--size:14px}
+    .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}.link{color:var(--blue);padding:0;text-align:left}.link .icon{--size:13px}.tabs{display:flex;align-items:center;gap:clamp(9px,1.5vw,25px);overflow:auto;border-bottom:1px solid var(--line);white-space:nowrap;margin-bottom:var(--pad)}
+    .tab{position:relative;padding:10px 0 15px;color:var(--muted);flex:none}.tab[aria-selected=true]{color:var(--ink)}.tab[aria-selected=true]::after{content:"";position:absolute;inset:auto 0 0;background:#111;border-radius:3px 3px 0 0;height:4px}.tab small{color:#92a7bd;margin-left:4px;font-size:1em}
+    .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.lookup{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 11px;border:1px solid var(--line);border-radius:11px;color:#8da2b8;width:min(37%,390px)}.lookup input{border:none;outline:none!important;min-width:0;width:100%;background:#fff}.lookup input::placeholder{color:#8da2b8}.lookup .icon{--size:14px}.segmented{display:flex;align-items:center;padding:3px;border:1px solid var(--line);background:var(--surface);border-radius:12px;gap:3px;width:fit-content}.segmented button{padding:6px 10px;border-radius:8px;white-space:nowrap;color:var(--muted)}.segmented button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 5px #14233712}
+    .filters .segmented{margin-left:auto}.table-wrap{overflow:auto}.grid{width:100%;border-collapse:collapse;text-align:left;min-width:560px}.grid th{font-weight:400;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px 10px 0;white-space:nowrap}.grid th .icon{--size:13px;color:#9eb2c7}.grid td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}.grid td:first-child{width:31%}.grid.sessions td:first-child{width:24%}.grid td:last-child,.grid th:last-child{padding-right:0}.grid td strong{font-weight:550}.grid td .sub{display:block;margin-top:3px}.grid tr[data-record]:hover,.grid tr[data-record]:focus-within{background:#f7faff}.person{display:flex;gap:8px;align-items:center}.name-button{padding:0;display:block;text-align:left}.name-button:hover{color:var(--blue)}.icon-button{display:grid;place-items:center;padding:4px;color:#64788c;border-radius:6px}.icon-button:hover{background:#edf4fc;color:var(--blue)}.row-actions{display:flex;gap:3px;justify-content:flex-end}
+    .tag{display:inline-flex;border-radius:6px;padding:3px 7px;background:#eef2f8;color:#5e6c77;white-space:nowrap;font-size:.92em}.tag.blue{background:#eaf4ff;color:#006af5}.tag.purple{background:#f4efff;color:#9054ea}.tag.red{background:#fff0ed;color:#ee4737}.tag.green{background:#e7f7ec;color:#00994a}.tag.yellow{background:#faf1d5;color:#8a6509}
+    .back{display:inline-flex;align-items:center;gap:7px;padding:7px 0;font-weight:600;margin-bottom:14px}.back .icon{color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(14px,2.6vw,40px);margin-bottom:var(--pad)}.metadata{border-left:1px solid var(--line);padding-left:var(--pad);display:grid;align-content:start;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:12px 10px}.metadata dt{color:var(--muted)}.metadata dd{display:flex;align-items:center;gap:6px;min-width:0}.metadata .avatar{width:22px;height:22px}
+    .field{display:grid;gap:6px;margin-bottom:14px}.field input,.field select,.field textarea{min-width:0;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;min-height:36px}.field textarea{resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#91a5ba}.star{color:#fa5845}.field .link{margin:4px 0 5px}.editor .tabs{margin:18px 0 14px}.section-top{display:flex;justify-content:space-between;gap:6px;color:var(--muted);margin:0 0 12px}
+    .panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);padding:13px 15px;font-weight:650}.panel-title .icon{color:#798c9b}.panel-title .row-actions{margin-left:auto}.panel-body{padding:14px 15px}.panel-body>p+p{margin-top:7px}.criteria .panel{margin-bottom:12px}.empty{padding:23px 10px;text-align:center;display:grid;gap:9px;justify-items:center}.empty .sub{max-width:48ch}.criterion-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0}.criterion-row+.criterion-row{border-top:1px solid var(--line)}.criteria-tag{color:var(--muted);font-size:.9em}.bottom{display:flex;align-items:center;justify-content:flex-end;gap:9px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:calc(-1 * var(--pad));padding:10px 0;margin-top:16px}.bottom .summary{margin-right:auto;display:flex;gap:17px;color:var(--muted)}.bottom .summary b{color:var(--blue);font-weight:600}.panel+.panel{margin-top:12px}
+    .overlay{position:absolute;inset:0;z-index:3;background:#242f387e;display:grid;place-items:center;padding:12px}.modal{width:min(100%,620px);max-height:100%;border-radius:18px;background:#fff;overflow:auto;box-shadow:0 8px 30px #121e342e}.modal-header,.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:#fff}.modal-header{position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}.modal-footer{position:sticky;bottom:0;z-index:1;border-top:1px solid var(--line);justify-content:flex-end}.form-body{padding:15px 20px 10px}.form-body .field:last-child{margin-bottom:9px}.form-body .type-row{display:flex;justify-content:space-between;gap:4px;align-items:center}.duration{max-width:190px}.duration-choices{display:flex;gap:5px}.duration-choices button{border-radius:50%;background:var(--surface);min-width:27px;height:27px;padding:3px}.duration-choices button[aria-pressed=true]{background:#e0efff;color:var(--blue);font-weight:650}.recipients{display:flex;gap:6px;flex-wrap:wrap}.recipients label{border:1px solid var(--line);border-radius:10px;padding:6px 8px}.recipients label:has(input:checked){color:var(--blue);border-color:#a8cdff}
+    .evaluation{max-width:1010px;margin:auto}.evaluation>h1{margin-bottom:19px}.evaluate-layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(12px,2.6vw,40px)}.evaluate-aside .person{align-items:flex-start}.evaluate-aside .panel-body{display:grid;gap:10px}.evaluate-aside .link{padding-block:3px}.radio-row{display:flex;gap:9px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-top:7px;cursor:pointer}.radio-row:has(:checked){background:#eaf4ff;border-color:#9fc8ff}.radio-row input{width:15px;height:15px;margin:0;accent-color:var(--blue)}.rating{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rating button{width:35px;height:32px;border:1px solid var(--line);border-radius:9px}.rating button:hover{border-color:var(--blue)}.rating button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#eaf4ff;font-weight:650}.criterion-choice{padding:10px 0}.criterion-choice+.criterion-choice{border-top:1px solid var(--line);margin-top:8px}.criterion-choice>.tag{margin-bottom:7px}.criterion-choice>.sub{margin-top:4px}.notes{width:100%;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:vertical}.bar{height:6px;background:#d9e1eb;border-radius:10px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--blue);border-radius:10px}.score-footer{display:block}.score-footer .bar{margin-bottom:10px}.score-footer .bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .drawer{position:absolute;right:10px;top:10px;bottom:10px;z-index:2;width:min(620px,100% - 20px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;border-radius:16px;box-shadow:0 0 18px #364d6828;overflow:hidden}.drawer-head,.drawer-foot{display:flex;align-items:center;gap:8px;padding:10px 16px}.drawer-head{border-bottom:1px solid var(--line);color:#60758a}.drawer-head .icon-button:last-child{margin-left:auto}.drawer-foot{border-top:1px solid var(--line);justify-content:flex-end}.drawer-body{overflow:auto;padding:16px}.drawer-body>.person{margin-bottom:15px}.drawer-body>.person strong{display:block;font-size:1.25em}.drawer-body .panel{border-radius:13px}.drawer-body .panel-title{background:white;padding:11px 13px}.drawer-body .panel-body{padding:0 13px 12px}.result-summary{display:flex;gap:15px;align-items:center;padding:13px}.donut{display:grid;place-items:center;width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--percent) * 1%),#d9e1eb 0);font-weight:650;font-size:1.7em}.donut::before{content:attr(data-value);display:grid;place-items:center;width:80%;height:80%;background:white;border-radius:50%}.result-summary .metadata{border:0;padding:0}.line{display:flex;align-items:center;gap:7px;padding:6px 0}.line .icon{color:#a7bacd;--size:14px}.line .tag{margin-left:auto}.on-tour{outline:2px solid var(--blue);outline-offset:3px}
+    @media(max-width:850px){.grid td{padding-block:9px}.grid.sessions{min-width:650px}.grid td:first-child{width:29%}.nav li{gap:6px}.nav li .icon:last-child:not(:first-child){display:none}.filters .segmented{margin-left:0}}
+    @media(max-width:650px){:root{--head:55px;--pad:13px;font-size:13px}.shell{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}.topbar{padding:0 12px}.topbar .brand{display:flex}.topbar .portal{display:none}.workspace{grid-column:1;margin:0 8px 8px;padding:var(--pad)}.profile span,.profile .icon{display:none}.account{gap:10px}.headline{align-items:flex-start}.headline h1{font-size:20px}.headline h1 .icon{display:none}.headline .button{font-size:12px;padding:7px 9px;min-height:32px}.lookup{width:min(100%,320px);flex-basis:100%}.filters .segmented{margin-left:auto}.layout,.evaluate-layout{grid-template-columns:1fr}.metadata{border-left:0;padding-left:0}.layout>.metadata,.evaluate-aside{display:none}.drawer{inset:0;width:100%;border-radius:0}.modal-header,.modal-footer,.form-body{padding-inline:13px}.bottom .summary{gap:7px}.avatar.large{width:58px;height:58px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Меню Skillaz"></aside>
+    <header class="topbar"></header>
+    <main class="workspace" id="workspace"></main>
+    <div id="overlay"></div>
+  </div>
+  <script>
+    /*MAP_SESSION*/
+    const session = typeof MAP_SESSION === 'number' ? MAP_SESSION : 0;
+    const asset = './assessment-assets/';
+    const icon = name => '<span class="icon" aria-hidden="true" style="--asset:url(' + asset + name + '.svg)"></span>';
+    const img = (name, large = false) => '<img class="avatar' + (large ? ' large' : '') + '" src="' + asset + name + '.webp" alt="" decoding="async">';
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+    const brand = '<div class="brand" role="img" aria-label="Skillaz"><img src="' + asset + 'logo-mark.svg" alt=""><img src="' + asset + 'logo-word.svg" alt=""></div>';
+    const $ = selector => document.querySelector(selector);
+    const workspace = $('#workspace');
+    const overlay = $('#overlay');
+    const nav = [['team','Моя команда'],['company','Моя компания'],['request','Заявки и запросы'],['trend','Эффективность'],['education','Обучение'],['career','Карьера'],['rocket','Наставничество'],['trophy','Оценка'],['folder','Другое'],['external','Внешние ссылки']];
+    const templateList = [
+      ['Допуск оператора станка к самостоятельной работе','Настройка и работа на распиловочном станке','Королев Кирилл','kirill','28 мар 2026 18:50',1,5],
+      ['Допуск оператора склада к работе на погрузчике','Работа на складском погрузчике','Степанов Юрий','yuriy','30 мар 2026 12:01',2,15],
+      ['Оценка качества обслуживания клиентов','Работа с профессиональным клиентом','Гоголь-Яновский Владислав','vladislav','30 мар 2026 12:00',4,16],
+      ['Готовность к самостоятельной работе','Работа с профессиональным клиентом','Королева Александра','alexandra','28 мар 2026 18:13',1,7],
+      ['Соблюдение стандартов безопасности','Соблюдение стандартов безопасности','Королева Александра','alexandra','28 мар 2026 18:12',2,4]
+    ];
+    const employees = [
+      ['Алексей Ковалев','Оператор станка','alexey','28 фев 2026',templateList[0][0],'Миронов Евгений','eugene','Вручную','Не начата','purple'],
+      ['Дарья Белозерова','Подсобный рабочий','darya','24 фев 2026','Допуск новичка к самостоятельной работе','Миронов Евгений','eugene','Вручную','В работе','blue'],
+      ['Игорь Савченко','Менеджер отдела продаж','igor','24 фев 2026','Встреча с клиентом','Абрамова Алина','alina','Правило','В работе','blue'],
+      ['Марина Орлова','Менеджер отдела продаж','marina','21 фев 2026','Встреча с клиентом','Абрамова Алина','alina','Правило','В работе','blue'],
+      ['Виктория Миронова','Старший разработчик','victoria','18 фев 2026','Наставник: проведение сессии','Григорий Степанов','gregory','Вручную','Просрочена','red']
+    ];
+    const initialCriteria = ['Называет ключевые характеристики товаров своей категории','Знает порядок действий при возврате товара','Устанавливает контакт с посетителем в течение первой минуты'];
+    const state = {
+      screen:'templates', modal:'', templateIndex:0, templateTitle:templateList[0][0], competence:templateList[0][1],
+      criteria:[...initialCriteria], editorTab:'Критерии', description:'', employeeIndex:0, templateTab:'Активные', sessionTab:'Активные',
+      templateFilter:'', sessionFilter:'', duration:7, launchMode:'Сейчас', evaluator:'Сергей Орлов', scheduled:false,
+      launched:false, marks:[null,null,null], feedback:'', outcome:'', completed:false, sent:false
+    };
+    function action(label, data, kind = '', glyph = '') {
+      return '<button type="button" class="button ' + kind + '" data-action="' + data + '">' + (glyph ? icon(glyph) : '') + escapeHTML(label) + '</button>';
+    }
+    function iconButton(label, data, glyph, index) {
+      return '<button type="button" class="icon-button" data-action="' + data + '"' + (index === undefined ? '' : ' data-index="' + index + '"') + ' title="' + escapeHTML(label) + '" aria-label="' + escapeHTML(label) + '">' + icon(glyph) + '</button>';
+    }
+    const tag = (value, color='') => '<span class="tag ' + color + '">' + escapeHTML(value) + '</span>';
+    const person = (name, role, photo) => '<div class="person">' + img(photo) + '<span>' + escapeHTML(name) + (role ? '<span class="sub">' + escapeHTML(role) + '</span>' : '') + '</span></div>';
+    const tab = (name,n,chosen,attr) => '<button type="button" class="tab" role="tab" aria-selected="' + (name===chosen) + '" data-' + attr + '="' + escapeHTML(name) + '">' + escapeHTML(name) + (n===null?'':' <small>' + n + '</small>') + '</button>';
+    const rowIcon = name => '<span class="sub">' + icon(name) + '</span>';
+    const employee = () => employees[state.employeeIndex];
+    const pageTitle = (label,control='') => '<div class="headline"><h1>' + label + ' ' + icon('help') + '</h1>' + control + '</div>';
+    const focusBack = cmd => '<button type="button" class="back" data-action="' + cmd + '">' + icon('back') + 'Назад</button>';
+    const search = (placeholder, key) => '<label class="lookup">' + icon('search') + '<input aria-label="' + placeholder + '" data-filter="' + key + '" placeholder="' + placeholder + '" value="' + escapeHTML(state[key]) + '"></label>';
+    function shell(){
+      $('.sidebar').innerHTML = brand + '<div class="nav-search">' + icon('search') + '<span>Поиск по меню</span>' + icon('collapse') + '</div><ul class="nav">' + nav.map(([glyph,label],index) => '<li>' + icon(glyph) + '<span>' + label + '</span>' +(index?icon('chevron'):'') + '</li>').join('') + '</ul><div class="nav-footer">' + icon('support') + 'Поддержка</div>';
+      $('.topbar').innerHTML = brand + '<div class="portal">Портал ' + icon('chevron') + '</div><div class="account">' + icon('bell') + '<div class="profile">' + img('user') + '<span>Сергей Орлов</span>' + icon('chevron') + '</div></div>';
+    }
+    function templateRows(){
+      if (state.templateTab !== 'Активные') return '<tr><td colspan="5"><p class="sub">В демонстрации доступен список активных шаблонов.</p></td></tr>';
+      return templateList.map(([name,skill,author,photo,date,blocks,count],i) => {
+        if (state.templateFilter && ![name,skill,author].join(' ').toLowerCase().includes(state.templateFilter.toLowerCase())) return '';
+        return '<tr data-record><td><button class="name-button" type="button" data-action="edit-template" data-index="' + i + '">' + escapeHTML(name) + '</button><span class="sub">блоков ' + blocks + ' · критериев ' + count + '</span></td><td>' + skill + '</td><td>' + person(author,'',photo) + '</td><td>' + date + '</td><td><div class="row-actions">' + iconButton('Открыть шаблон','edit-template','view',i) + iconButton('Дублировать шаблон','duplicate','copy',i) + iconButton('В архив','archive','archive',i) + '</div></td></tr>';
+      }).join('') || '<tr><td colspan="5" class="sub">Шаблоны не найдены</td></tr>';
+    }
+    function templates(){
+      return pageTitle('Шаблоны оценочных листов',action('Создать','create','primary','plus'))+
+        '<div class="tabs" role="tablist">' + [['Активные',11],['Черновики',24],['Архивные',144]].map(([label,n])=>tab(label,n,state.templateTab,'template-tab')).join('')+
+        '</div><div class="filters">' + search('Поиск по названию, компетенции, должности','templateFilter') + action('Категория','template-filters','outline','chevron') + action('Профиль','template-filters','outline','chevron') +
+        '</div><div class="table-wrap"><table class="grid"><thead><tr>' + ['Шаблон','Компетенция','Автор','Дата изменения'].map(label=>'<th scope="col">'+label+' '+icon('sort')+'</th>').join('')+
+        '<th aria-label="Действия"></th></tr></thead><tbody id="rows">' + templateRows() + '</tbody></table></div>' +
+        '<div class="links" style="margin-top:12px">' + action('Сессии оценки','sessions','soft') + '</div>';
+    }
+    function editor(){
+      const items=state.criteria.length ? state.criteria.map((title,i)=>'<div class="criterion-row"><strong>' + escapeHTML(title) + '</strong><span class="criteria-tag">Шкала 1–5</span>' + iconButton('Удалить критерий','remove-criterion','delete',i) + '</div>').join('') : '<div class="empty"><h3>Нет критериев</h3><p class="sub">Добавьте критерии, которые описывают проявление выбранной компетенции. Эксперт увидит их при оценке сотрудника.</p>' + action('Добавить','add-criterion','primary','plus') + '</div>';
+      return focusBack('templates') + '<div class="layout"><div class="editor"><div class="field"><label>Что проверяет лист <b class="star">*</b></label><button class="link" data-action="competence" type="button">' + icon('plus') + ' ' + escapeHTML(state.competence || 'Выбрать компетенцию') + '</button></div><div class="field"><label for="sheet-title">Название <b class="star">*</b></label><input id="sheet-title" data-input="templateTitle" value="' + escapeHTML(state.templateTitle) + '" placeholder="Введите название оценочного листа"></div>' +
+        (state.description ? '<div class="field"><label for="sheet-desc">Описание</label><textarea id="sheet-desc" data-input="description">' + escapeHTML(state.description) + '</textarea></div>' : '<button type="button" class="link" data-action="description">' + icon('plus') + ' Добавить описание</button>') +
+        '<div class="tabs" role="tablist">' + ['Критерии','Настройки'].map(label=>tab(label,null,state.editorTab,'editor-tab')).join('') + '</div>' +
+        (state.editorTab==='Критерии' ? '<div class="criteria"><div class="section-top"><button class="link" data-action="toggle-criteria" type="button">' + (state.folded?'Развернуть все':'Свернуть все') + '</button><span>блоков 1 · критериев ' + state.criteria.length + '</span></div><section class="panel"><div class="panel-title">' + icon('up') + '<span>Блок критериев</span><div class="row-actions">' + iconButton('Дублировать блок','duplicate-block','copy') + iconButton('Удалить блок','clear-criteria','delete') + icon('grip') + '</div></div>' + (state.folded?'':'<div class="panel-body">'+items+(state.criteria.length?action('Добавить','add-criterion','soft','plus'):'')+'</div>') + '</section>' + action('Добавить блок','add-criterion','soft','plus') + '</div>' : '<section class="panel"><div class="panel-title">Настройки прохождения</div><div class="panel-body"><p>Проходной балл: 80%</p><p class="sub">Решение по оценке подтверждает оценщик.</p></div></section>') +
+        '</div><dl class="metadata"><dt>Статус</dt><dd>' + tag(state.launched?'Активный':'Черновик',state.launched?'green':'') + '</dd><dt>Автор</dt><dd>' + img('user') + ' Сергей Орлов</dd><dt>Дата создания</dt><dd>1 янв 2026</dd><dt>Дата изменения</dt><dd>2 янв 2026 12:44</dd></dl></div><div class="bottom">' + action('Предпросмотр','preview') + action('Опубликовать','publish','primary') + '</div>';
+    }
+    function sessionRows(){
+      const active=state.sessionTab==='Активные', completed=state.sessionTab==='Завершенные';
+      if(!active&&!completed)return '<tr><td colspan="7" class="sub">В этом разделе пока нет сессий</td></tr>';
+      const selected=employee();
+      const list=(completed?(state.completed?[{row:selected,index:state.employeeIndex,custom:true}]:[]):[
+        ...(state.launched&&!state.completed?[{row:selected,index:state.employeeIndex,custom:true}]:[]),
+        ...employees.map((row,index)=>({row,index,custom:false}))
+      ]);
+      return list.map(({row,index,custom})=>{
+        const [name,role,photo,date,title,evaluator,evaluatorPhoto,from,status,color]=row;
+        const text=custom?state.templateTitle:title;
+        if(state.sessionFilter&&!([name,text].join(' ').toLowerCase().includes(state.sessionFilter.toLowerCase())))return '';
+        return '<tr data-record><td><button class="name-button" type="button" data-action="' + (completed?'view-result':'open-session') + '" data-index="' + index + '">' + person(name,role,photo) + '</button></td><td>' + (custom?'11 мар 2026':date) + '</td><td>' + escapeHTML(text) + '</td><td>' + person(custom?state.evaluator:evaluator,'',custom?'user':evaluatorPhoto) + '</td><td><span class="person">' + icon(from==='Вручную'?'person-add':'rule') + from + '</span></td><td>' + (completed?tag('Завершена','green'):custom?tag('Не начата','purple'):tag(status,color)) + '</td><td>' + iconButton('Открыть сессию',completed?'view-result':'open-session','more',index) + '</td></tr>';
+      }).join('') || '<tr><td colspan="7" class="sub">Сессии не найдены</td></tr>';
+    }
+    function sessions(){
+      return pageTitle('Сессии оценки',action('Запустить','launch','primary','plus')) +
+        '<div class="tabs" role="tablist">' + [['Активные',5+(state.launched&&!state.completed?1:0)],['Запланированные',2],['Завершенные',3+(state.completed?1:0)],['Отмененные',2]].map(([label,n])=>tab(label,n,state.sessionTab,'session-tab')).join('') +
+        '</div><div class="filters">' + search('Поиск по сотруднику или шаблону листа','sessionFilter') + action('Фильтры','session-filters','outline','filter') +
+        '<div class="segmented"><button type="button" data-action="all-sessions" aria-pressed="' + !state.mine + '">Все сессии</button><button type="button" data-action="my-sessions" aria-pressed="' + !!state.mine + '">Я оценщик</button></div></div><div class="table-wrap"><table class="grid sessions"><thead><tr>' +
+        ['Кого оцениваем','Дата начала','Оценочный лист','Кто оценивает','Источник','Статус'].map(label=>'<th scope="col">'+label+' '+icon('sort')+'</th>').join('') +
+        '<th aria-label="Действия"></th></tr></thead><tbody id="rows">'+sessionRows()+'</tbody></table></div><div class="links" style="margin-top:12px">'+action('Шаблоны','templates','soft')+'</div>';
+    }
+    function modal(title,contents,foot){
+      return '<div class="overlay"><section role="dialog" aria-modal="true" aria-label="' + escapeHTML(title) + '" class="modal"><header class="modal-header"><h2>' + escapeHTML(title) + '</h2>' + iconButton('Закрыть','close','close') + '</header><div class="form-body">' + contents + '</div><footer class="modal-footer">' + foot + '</footer></section></div>';
+    }
+    function launchPopup(){
+      const selectEmployee='<select id="employee" data-input="employeeIndex">' + employees.map(([name],i)=>'<option value="' + i + '"' + (i===state.employeeIndex?' selected':'') + '>' + escapeHTML(name) + '</option>').join('') + '</select>';
+      const selectTemplate='<select id="template" data-input="templateTitle">' + templateList.map(([name])=>'<option' + (name===state.templateTitle?' selected':'') + '>' + escapeHTML(name) + '</option>').join('') + '</select>';
+      return modal('Запуск сессии',
+        '<div class="field"><div class="type-row"><label for="template">Шаблон оценочного листа <b class="star">*</b></label><button type="button" class="link" data-action="templates">Создание шаблонов</button></div>' + selectTemplate + '</div>' +
+        '<div class="field"><label for="employee">Кого оцениваем <b class="star">*</b></label>' + selectEmployee + '</div>' +
+        '<div class="field"><div class="type-row"><label for="evaluator">Кто оценивает <b class="star">*</b></label><label><input type="checkbox" data-input="multiple" ' + (state.multiple?'checked':'') + '> Несколько оценщиков</label></div><select id="evaluator" data-input="evaluator"><option>Сергей Орлов</option><option' + (state.evaluator==='Миронов Евгений'?' selected':'') + '>Миронов Евгений</option></select></div>' +
+        '<div class="field"><span>Когда запуск</span><div class="segmented">' + ['Сейчас','Запланировать'].map(label=>'<button type="button" data-launch-mode="' + label + '" aria-pressed="' + (state.launchMode===label) + '">' + label + '</button>').join('') + '</div>' + (state.launchMode==='Запланировать'?'<label>Дата запуска <input type="date" data-input="launchDate" value="' + escapeHTML(state.launchDate||'') + '"></label>':'') + '</div>' +
+        '<div class="field duration"><label for="days">Дней на проведение оценки <b class="star">*</b></label><input id="days" type="number" min="1" max="90" value="' + state.duration + '" data-input="duration"><div class="duration-choices">' + [1,3,5,7,14,30].map(n=>'<button type="button" data-duration="' + n + '" aria-pressed="' + (state.duration===n) + '">' + n + '</button>').join('') + '</div></div>' +
+        '<div class="field"><span>Кому отправить отчет на почту</span><div class="recipients"><label><input type="checkbox"> Сотруднику</label><label><input type="checkbox"> Руководителю сотрудника</label><label><input type="checkbox"> Оценщикам</label></div></div><p class="sub">Настройте автозапуск для повторяющихся оценок</p>',
+        action('Отменить','close')+action('Запустить','submit-launch','primary'));
+    }
+    const marked = () => state.marks.filter(value=>value!==null).length;
+    const totalBlocks = () => Math.min(state.criteria.length, 2) + 2;
+    const percent = () => Math.round(state.marks.reduce((sum,value)=>sum+Math.max(0,value??0),0)/Math.max(1,state.criteria.length*5)*100);
+    function rating(title,i){
+      const examples=['Назовите 3–5 ключевых характеристик товаров вашей категории и свяжите их с потребностью покупателя.','Расскажите порядок возврата. Уточните, что проверить в чеке и заявлении и кого подключить.','Поприветствуйте посетителя и начните разговор в течение первой минуты.'];
+      return '<div class="criterion-choice">' + (i===0?tag('Критичный критерий','yellow'):'') + '<div><strong>' + escapeHTML(title) + '</strong> <b class="star">*</b></div>' +
+        (examples[i]?'<p class="sub">' + examples[i] + '</p>':'') + '<div role="radiogroup" aria-label="' + escapeHTML(title) + '">' +
+        [[5,'Да'],[0,'Нет'],[-1,'Не наблюдалось']].map(([value,label])=>'<label class="radio-row"><input type="radio" name="rating-' + i + '" data-rating="' + value + '" data-index="' + i + '"' + (state.marks[i]===value?' checked':'') + '> ' + label + '</label>').join('') + '</div></div>';
+    }
+    function evaluation(){
+      const [name,role,photo]=employee();
+      const total=state.criteria.length;
+      const isDecision = state.screen === 'decision';
+      const first = state.criteria.slice(0,2).map(rating).join('');
+      const second = state.criteria.slice(2).map((title,i)=>rating(title,i+2)).join('');
+      const ratings = '<section class="panel" id="information"><div class="panel-title">Общая информация</div><div class="panel-body"><label class="field">Точка или подразделение <b class="star">*</b><input data-input="location" value="' + escapeHTML(state.location||'') + '" placeholder="Где проходила стажировка"></label><label class="field">Дата выхода на стажировку <b class="star">*</b><input type="date" data-input="internship" value="' + escapeHTML(state.internship||'') + '"></label></div></section>' +
+        '<section class="panel" id="ratings"><div class="panel-title">Работа с возражениями</div><div class="panel-body">' + first + '</div></section>' +
+        (second?'<section class="panel" id="hall"><div class="panel-title">Работа в зале</div><div class="panel-body">' + second + '</div></section>':'');
+      const note = '<section class="panel" id="notes"><div class="panel-title">Обратная связь</div><div class="panel-body"><label class="field">Сильные стороны<textarea class="notes" data-input="feedback" placeholder="Введите ответ">' + escapeHTML(state.feedback) + '</textarea></label><label class="field">Зоны развития<textarea class="notes" data-input="development" placeholder="Введите ответ">' + escapeHTML(state.development||'') + '</textarea></label></div></section>';
+      return '<div class="evaluation">' + focusBack(isDecision?'evaluate':'sessions') + '<h1>' + escapeHTML(state.templateTitle) + '</h1>' +
+        (isDecision?'<section class="panel"><div class="panel-title">Итог оценки</div><div class="panel-body"><label class="radio-row"><input type="radio" name="outcome" value="pass" data-input="outcome"' + (state.outcome==='pass'?' checked':'') + '> <span style="color:#00a952">✓</span> Лист пройден</label><label class="radio-row"><input type="radio" name="outcome" value="fail" data-input="outcome"' + (state.outcome==='fail'?' checked':'') + '> <span style="color:#ff5347">×</span> Лист не пройден</label></div></section>' :
+        '<div class="evaluate-layout"><div>' + ratings + note + '</div><aside class="evaluate-aside"><section class="panel"><div class="panel-body">' + person(name,role,photo) + '<p class="sub">Оцениваемый сотрудник</p></div></section><section class="panel"><div class="panel-body"><strong>Навигация</strong><button type="button" data-jump="information" class="link">Общая информация</button><button type="button" data-jump="ratings" class="link">Работа с возражениями</button><button type="button" data-jump="hall" class="link">Работа в зале</button><button type="button" data-jump="notes" class="link">Обратная связь</button></div></section></aside></div>') +
+        '<div class="bottom score-footer"><div class="bar"><span style="width:' + Math.round(marked()/total*100) + '%"></span></div><div class="bar-row"><div class="summary"><span><b>' + (marked()===total?totalBlocks():0) + '</b> из ' + totalBlocks() + ' блоков</span><span><b>' + marked() + '</b> из ' + total + ' критериев</span></div><button class="button primary" type="button" data-action="' + (isDecision?'confirm-result':'finish-rating') + '" '+ ((isDecision?!state.outcome:marked()!==total)?'disabled':'') + '>' + (isDecision?'Отправить решение':'Завершить') + '</button></div></div></div>';
+    }
+    function result(){
+      const [name,role,photo] = employee();
+      const pct=percent();
+      const max=state.criteria.length*5;
+      const points=state.marks.reduce((sum,value)=>sum+Math.max(0,value??0),0);
+      return '<section class="drawer" role="dialog" aria-label="Результат сессии"><header class="drawer-head"><span>Перейти в профиль</span>' + icon('profile-link') + iconButton('Скачать отчет','send-report','download') + iconButton('Распечатать отчет','print','print') + iconButton('Закрыть результат','close','close') + '</header><div class="drawer-body"><div class="person">' + img(photo==='igor'?'igor-large':photo,true) + '<div><strong>' + escapeHTML(name) + '</strong>' + escapeHTML(role) + '<p class="sub">Оцениваемый сотрудник</p></div></div><section class="panel result-summary"><div class="donut" style="--percent:' + pct + '" data-value="' + pct + '%"></div><dl class="metadata"><dt>Баллов</dt><dd>' + points + ' из ' + max + '</dd><dt>Проходной балл</dt><dd>' + Math.ceil(max*.8) + '</dd><dt>Итог</dt><dd>' + tag(state.outcome==='pass'?'Подтверждено':'Не подтверждено',state.outcome==='pass'?'green':'red') + '</dd></dl></section>' +
+        '<section class="panel"><div class="panel-title">' + icon('up') + ' Основная информация</div><div class="panel-body"><p>Точка или подразделение</p><p class="sub">Производственный участок</p></div></section><section class="panel"><div class="panel-title">' + icon('up') + ' Обратная связь</div><div class="panel-body"><p>' + escapeHTML(state.feedback||'Критерии проверены в ходе наблюдения за работой сотрудника.') + '</p>' + (state.development?'<p><strong>Зоны развития</strong><br>' + escapeHTML(state.development) + '</p>':'') + '</div></section>' +
+        '<section class="panel"><div class="panel-title">' + icon('up') + ' Оценка критериев</div><div class="panel-body"><div class="bar"><span style="width:' + pct + '%"></span></div>' + state.criteria.map((title,i)=>'<div class="line">' + icon('branch') + escapeHTML(title) + tag((state.marks[i]===-1?'Не наблюдалось':(state.marks[i]??'–')+'/5'),state.marks[i]>=4?'green':'yellow') + '</div>').join('') + '</div></section><section class="panel"><div class="panel-title">' + icon('up') + ' Сессия ' + tag('Завершена','green') + '</div><div class="panel-body"><p>Оценочный лист: ' + escapeHTML(state.templateTitle) + '</p><p>Кто оценивает: ' + escapeHTML(state.evaluator) + '</p></div></section></div><footer class="drawer-foot">' + action(state.sent?'Отчёт подготовлен':'Отправить отчёт','send-report') + action('Назначить повторно','launch','primary') + '</footer></section>';
+    }
+    function popup(){
+      switch(state.modal){
+        case 'launch': return launchPopup();
+        case 'result': return result();
+        case 'criterion': return modal('Добавление критерия','<label class="field">Название критерия<input id="new-criterion" value="Проверяет порядок действий перед началом работы"></label><label class="field">Шкала оценки<select><option>От 1 до 5</option></select></label>',action('Отменить','close')+action('Добавить','confirm-criterion','primary'));
+        case 'competence': return modal('Выбор компетенции','<label class="field">Компетенция<select id="skill"><option>Настройка и работа на распиловочном станке</option><option>Соблюдение стандартов безопасности</option><option>Работа с профессиональным клиентом</option></select></label>',action('Отменить','close')+action('Выбрать','confirm-competence','primary'));
+        case 'filters': return modal('Фильтры','<p class="sub">Для демо доступны вкладки и поиск по названию.</p>',action('Закрыть','close'));
+        case 'archive': return modal('Архивирование шаблона','<p>В демо статус исходных шаблонов сохраняется.</p>',action('Закрыть','close'));
+        default: return '';
+      }
+    }
+    function render(scroll = true){
+      if(state.screen==='templates')workspace.innerHTML=templates();
+      else if(state.screen==='editor')workspace.innerHTML=editor();
+      else if(state.screen==='sessions')workspace.innerHTML=sessions();
+      else workspace.innerHTML=evaluation();
+      overlay.innerHTML=popup();
+      if(scroll)workspace.scrollTop=0;
+    }
+    function switchScreen(screen){
+      state.screen=screen;
+      state.modal='';
+      render();
+    }
+    function chooseTemplate(i){
+      state.templateIndex=i;
+      state.templateTitle=templateList[i]?.[0]??'';
+      state.competence=templateList[i]?.[1]??'';
+      state.criteria=i<0?[]:[...initialCriteria];
+      state.editorTab='Критерии';
+      state.folded=false;
+      switchScreen('editor');
+    }
+    function startEvaluation(i){
+      state.employeeIndex=i;
+      if(!state.criteria.length)state.criteria=[...initialCriteria];
+      state.marks=Array(state.criteria.length).fill(null);
+      state.outcome='';
+      state.feedback='';
+      switchScreen('evaluate');
+    }
+    function openPopup(name){
+      state.modal=name;
+      overlay.innerHTML=popup();
+      if(mode==='manual')overlay.querySelector('input,select,button')?.focus({preventScroll:true});
+    }
+    function resultPage(){
+      state.completed=true;
+      state.sessionTab='Завершенные';
+      state.screen='sessions';
+      state.modal='result';
+      render();
+    }
+    function actionFor(job,index){
+      switch(job){
+        case 'templates': return switchScreen('templates');
+        case 'sessions': return switchScreen('sessions');
+        case 'create': return chooseTemplate(-1);
+        case 'edit-template': return chooseTemplate(index);
+        case 'duplicate': chooseTemplate(index);state.templateTitle += ' (копия)';return render();
+        case 'archive': return openPopup('archive');
+        case 'template-filters':
+        case 'session-filters': return openPopup('filters');
+        case 'my-sessions': state.mine=true;return render(false);
+        case 'all-sessions': state.mine=false;return render(false);
+        case 'competence': return openPopup('competence');
+        case 'confirm-competence': state.competence=$('#skill').value;state.modal='';return render(false);
+        case 'description': state.description=' ';return render(false);
+        case 'toggle-criteria': state.folded=!state.folded;return render(false);
+        case 'duplicate-block': state.criteria=[...state.criteria,...state.criteria];return render(false);
+        case 'clear-criteria': state.criteria=[];return render(false);
+        case 'remove-criterion': state.criteria.splice(index,1);return render(false);
+        case 'add-criterion': return openPopup('criterion');
+        case 'confirm-criterion': {
+          const value=$('#new-criterion')?.value.trim();
+          if(value)state.criteria.push(value);
+          state.modal='';
+          return render(false);
+        }
+        case 'preview': return startEvaluation(state.employeeIndex);
+        case 'publish': if(!state.templateTitle.trim())return $('#sheet-title').focus();return switchScreen('sessions');
+        case 'launch': return openPopup('launch');
+        case 'submit-launch': state.launched=true;state.completed=false;state.sessionTab='Активные';return switchScreen('sessions');
+        case 'close': return openPopup('');
+        case 'open-session': return startEvaluation(index);
+        case 'evaluate': return switchScreen('evaluate');
+        case 'finish-rating': return switchScreen('decision');
+        case 'confirm-result': return resultPage();
+        case 'view-result': state.employeeIndex=index;return openPopup('result');
+        case 'send-report': state.sent=true;return openPopup('result');
+        case 'print': return window.print();
+      }
+    }
+    document.addEventListener('click',event=>{
+      const button=event.target.closest('button');
+      if(!button)return;
+      if(event.isTrusted&&mode==='playing')setMode('manual','Ручной режим');
+      const d=button.dataset;
+      if(d.action)return actionFor(d.action,Number(d.index??0));
+      if(d.templateTab){state.templateTab=d.templateTab;return render();}
+      if(d.sessionTab){state.sessionTab=d.sessionTab;return render();}
+      if(d.editorTab){state.editorTab=d.editorTab;return render(false);}
+      if(d.duration){state.duration=Number(d.duration);return openPopup('launch');}
+      if(d.launchMode){state.launchMode=d.launchMode;return openPopup('launch');}
+      if(d.jump)document.getElementById(d.jump)?.scrollIntoView({block:'start'});
+    });
+    document.addEventListener('input',event=>{
+      const field=event.target;
+      if(field.dataset.rating!==undefined){
+        if(!field.checked)return;
+        if(mode==='playing')setMode('manual','Ручной режим');
+        const index=Number(field.dataset.index);
+        state.marks[index]=Number(field.dataset.rating);
+        render(false);
+        workspace.querySelector('[data-index="' + index + '"][data-rating="' + field.dataset.rating + '"]')?.focus({preventScroll:true});
+        return;
+      }
+      const filter=field.dataset.filter;
+      if(filter){
+        state[filter]=field.value;
+        $('#rows').innerHTML=state.screen==='templates'?templateRows():sessionRows();
+      }
+      const key=field.dataset.input;
+      if(!key)return;
+      if(mode==='playing')setMode('manual','Ручной режим');
+      state[key]=key==='duration'||key==='employeeIndex'?Number(field.value):field.type==='checkbox'?field.checked:field.value;
+      if(key==='outcome')workspace.querySelector('[data-action="confirm-result"]').disabled=!state.outcome;
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape')return;
+      if(state.modal){if(mode==='playing')setMode('manual','Ручной режим');openPopup('');}
+      else parent.postMessage('skillaz-map-close','*');
+    });
+    let mode='ready',current=0,timer,deadline=0,remaining=0,highlighted;
+    const tour=[
+      ['Открываем список шаблонов оценочных листов',()=>{switchScreen('templates');highlight('[data-action="edit-template"]');},1400],
+      ['В шаблоне проверяем компетенцию и критерии',()=>{chooseTemplate(0);highlight('.criteria .panel');},2300],
+      ['Переходим к сессиям оценки',()=>{switchScreen('sessions');highlight('[data-action="launch"]');},1300],
+      ['Выбираем шаблон, сотрудника и срок оценки',()=>{openPopup('launch');highlight('#employee');},2400],
+      ['Оценщик выставляет баллы по каждому критерию',()=>{state.launched=true;startEvaluation(0);state.location='Магазин на Центральной';state.internship='2026-03-11';state.marks=[5,5,5];render(false);$('#ratings').scrollIntoView({block:'start'});highlight('[data-rating]:checked');},2400],
+      ['Подтверждаем итог оценки',()=>{state.feedback='Сотрудник соблюдает порядок возврата и понятно объясняет характеристики товара.';state.development='Отработать короткое приветствие для разных рабочих ситуаций.';switchScreen('decision');state.outcome='pass';render(false);highlight('.radio-row');},1900],
+      ['Сессия завершена. Открываем баллы и обратную связь',()=>{resultPage();highlight('.result-summary');},3100]
+    ];
+    function highlight(selector){
+      highlighted?.classList.remove('on-tour');
+      highlighted=$(selector);
+      highlighted?.classList.add('on-tour');
+    }
+    function report(caption){
+      parent.postMessage({type:'skillaz-map-tour',session,status:mode,index:current,total:tour.length,caption},'*');
+    }
+    function setMode(status,caption){
+      mode=status;
+      if(status!=='playing')clearTimeout(timer);
+      if(status==='manual'||status==='done')highlighted?.classList.remove('on-tour');
+      report(caption);
+    }
+    function schedule(delay){
+      remaining=delay;
+      deadline=performance.now()+delay;
+      timer=setTimeout(advance,delay);
+    }
+    function advance(){
+      if(mode!=='playing')return;
+      if(current===tour.length){setMode('done','Демо завершено');return;}
+      const [caption,show,delay]=tour[current++];
+      report(caption);
+      show();
+      schedule(delay);
+    }
+    addEventListener('message',event=>{
+      if(event.source!==parent)return;
+      const data=event.data;
+      if(data?.type!=='skillaz-map-tour-control'||data.session!==session)return;
+      if(data.command==='start'&&mode==='ready'){setMode('playing');schedule(300);}
+      if(data.command==='pause'&&mode==='playing'){remaining=Math.max(0,deadline-performance.now());setMode('paused');}
+      if(data.command==='play'&&mode==='paused'){setMode('playing');schedule(remaining);}
+      if(data.command==='manual'){setMode('manual','Ручной режим');}
+    });
+    shell();
+    render();
+    if(window===parent){setMode('playing');schedule(350);}
+    else report();
+  </script>
+</body>
+</html>
