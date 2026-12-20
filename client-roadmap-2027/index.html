@@ -4,11 +4,13 @@
 <meta name="description" content="Клиентская дорожная карта Skillaz L&D на 2027 год с автоматическими демонстрациями новых сценариев.">
 <script>
 const assistantURL='./skillaz-ai/assistant-891157f555.html';
-const directAssistant=['#admin','#admin-late','#adminLater','#manager'].includes(location.hash);
-const earlyAssistant=directAssistant?fetch(assistantURL,{priority:'high',signal:AbortSignal.timeout(35000)}).then(r=>r.ok?r.text():null).catch(()=>null):null;
+const searchTutorURL='./figma-ai.html?assets=77b10d187d';
+const preloadURL=['#search','#tutor'].includes(location.hash)?searchTutorURL:assistantURL;
+const directAssistant=preloadURL===searchTutorURL||['#admin','#admin-late','#adminLater','#manager'].includes(location.hash);
+const earlyAssistant=directAssistant?fetch(preloadURL,{priority:'high',signal:AbortSignal.timeout(35000)}).then(r=>r.ok?r.text():null).catch(()=>null):null;
 let firstRequest=earlyAssistant;
 async function loadAsset(url,init){
- if(url===assistantURL && firstRequest){
+ if(url===preloadURL && firstRequest){
   const task=firstRequest;firstRequest=null;
   const text=await task;
   if(text&&text.includes('/*MAP_SESSION*/'))return new Response(text,{headers:{'Content-Type':'text/html;charset=utf-8'}});
@@ -416,8 +418,8 @@ const assistantRoutes={"admin":"./skillaz-ai/assistant-891157f555.html","manager
 const standaloneTemplates={...assistantRoutes,
  audit:"./content-audit/index.html",
  idp:"./ipr/index.html",
- search:"./figma-ai.html",
- tutor:"./figma-ai.html",
+ search:searchTutorURL,
+ tutor:searchTutorURL,
  assessment:"./assessment.html",
  "question-bank":"./question-bank.html",
  tags:"./competency-map.html"
